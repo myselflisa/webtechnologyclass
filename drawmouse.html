@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing and Erasing on Canvas</title>
+</head>
+<body>
+  <h1>Drawing and Erasing on Canvas</h1>  
+  <!---Create Canvas Area--->
+  <canvas id="myCanvas" 
+     width="800" 
+     height="550" 
+     style="border:1px solid #000000;"></canvas>
+
+<!---Erase button-->
+<button onclick="eraseCanvas()">Erase</button>
+<script>
+    //Get canvas element
+  var canvas = document.getElementById("myCanvas");
+  //Get 2D drawing context
+  var ctx=canvas.getContext("2d");
+  //Variable to check mouse status
+  var drawing=false;
+  //Start drawing when mouse is pressed
+  canvas.addEventListener("mousedown",function(e){
+    drawing=true;
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX,e.offsetY);
+
+  });
+  //Draw when mouse moves
+  canvas.addEventListener("mousemove",function(e){
+    if(drawing){
+        ctx.lineTo(e.offsetX,e.offsetY);
+        ctx.strokeStyle="orange";
+        ctx.lineWidth=9;
+        ctx.stroke();
+    }
+  });
+  //Stop drawing when mouse is released
+  canvas.addEventListener("mouseup",function(){
+    drawing=false;
+  });
+  //Function to erase the complete drawing
+  function eraseCanvas(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  </script>
+</body>
+</html>

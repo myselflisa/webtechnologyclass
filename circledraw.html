@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas Circle</title>
+  </head>
+  <body>
+    <h1>Drawing circle</h1>
+    <canvas id="myCanvas" width="800" height="550"></canvas>
+    <script>
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+      ctx.beginPath();
+      ctx.arc(350, 300, 100, 0, 2 * Math.PI);
+      ctx.fillStyle="";//set circle fill color
+      ctx.fill();//fill the circle with color
+      ctx.strokeStyle="green";//set border color
+      ctx.lineWidth=30;//draw the circle border
+      ctx.stroke();
+    </script>
+  </body>
+</html>

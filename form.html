@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Events</title>
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    <form onsubmit="alert('From Submitted Successfully')">
+        Name:
+        <input type="text"
+             onfocus="this.style.background='yellow'"
+             onblur="this.style.background='white'"
+             oninput="document.getElementById('result').innerHTML=this.value">
+    <br><br>
+    Course:
+    <select onchange="alert('Course Changed')">
+        <option>BCA</option>
+        <option>MCA</option>    
+        <option>B.Tech</option>
+    </select>
+    <br><br>
+    <p id="result"></p>
+    <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
